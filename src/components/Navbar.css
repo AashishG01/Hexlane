@@ -1,0 +1,130 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 0;
+    transition: all var(--transition-normal);
+}
+
+.navbar.scrolled {
+    padding: 12px 0;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-nav);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-text {
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--color-canvas);
+}
+
+.navbar.scrolled .logo-text {
+    color: var(--color-ink);
+}
+
+.logo-text span {
+    color: var(--color-azure);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-link {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: -0.01em;
+    position: relative;
+}
+
+.navbar.scrolled .nav-link {
+    color: var(--color-muted);
+}
+
+.nav-link:hover {
+    color: var(--color-canvas);
+}
+
+.navbar.scrolled .nav-link:hover {
+    color: var(--color-ink);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--color-azure);
+    transition: width var(--transition-fast);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* On hero (dark bg), make CTA button ghost */
+.navbar .btn-primary {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--color-canvas);
+}
+.navbar .btn-primary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* After scroll (light bg), make CTA solid */
+.navbar.scrolled .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-canvas);
+    border: none;
+}
+.navbar.scrolled .btn-primary:hover {
+    background: var(--color-night-sky);
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-canvas);
+    cursor: pointer;
+}
+
+.navbar.scrolled .mobile-menu-btn {
+    color: var(--color-ink);
+}
+
+@media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-actions .btn { display: none; }
+    .mobile-menu-btn { display: block; }
+}
